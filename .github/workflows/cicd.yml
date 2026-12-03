@@ -64,3 +64,31 @@ jobs:
         with:
           name: dealership-frontend
           path: server/frontend/build/
+
+  python-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Flake8
+        run: pip install flake8
+      - name: Lint Python code
+        run: flake8 server/djangoapp server/djangoproj --select=E9,F63,F7,F82
+
+  javascript-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate JavaScript syntax
+        run: node --check server/database/app.js
+      - name: Install frontend dependencies
+        working-directory: server/frontend
+        run: npm install --legacy-peer-deps --no-audit
+      - name: Lint React code
+        working-directory: server/frontend
+        run: npx eslint src --ext .js,.jsx
