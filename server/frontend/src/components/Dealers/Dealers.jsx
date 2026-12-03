@@ -15,7 +15,7 @@ const Dealers = () => {
   let dealer_url_by_state = "/djangoapp/get_dealers/";
  
   const filterDealers = async (state) => {
-    dealer_url_by_state = dealer_url_by_state+state;
+    dealer_url_by_state = "/djangoapp/get_dealers/" + encodeURIComponent(state);
     const res = await fetch(dealer_url_by_state, {
       method: "GET"
     });

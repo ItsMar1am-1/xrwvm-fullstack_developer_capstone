@@ -1,0 +1,66 @@
+name: Dealership CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  django-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install -r server/requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install React dependencies
+        working-directory: server/frontend
+        run: npm install --legacy-peer-deps --no-audit
+
+      - name: Build React application
+        working-directory: server/frontend
+        run: CI=false npm run build
+
+      - name: Validate Node.js backend
+        run: node --check server/database/app.js
+
+      - name: Django system check
+        working-directory: server
+        run: python manage.py check
+
+      - name: Apply Django migrations
+        working-directory: server
+        run: python manage.py migrate
+
+      - name: Populate car models
+        working-directory: server
+        run: python manage.py shell -c "from djangoapp.populate import initiate; initiate()"
+
+      - name: Collect static files
+        working-directory: server
+        run: python manage.py collectstatic --noinput
+
+      - name: Run Django tests
+        working-directory: server
+        run: python manage.py test
+
+      - name: Upload React build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealership-frontend
+          path: server/frontend/build/

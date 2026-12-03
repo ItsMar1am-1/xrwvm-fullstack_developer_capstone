@@ -136,3 +136,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = [BASE_DIR / 'frontend/static']
 
+
+STATICFILES_DIRS += [BASE_DIR / 'frontend/build/static']
+
+# Capstone frontend configuration
+TEMPLATES[0]['DIRS'] = [
+    BASE_DIR / 'frontend/static',
+    BASE_DIR / 'frontend/build',
+]
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'frontend/static',
+    BASE_DIR / 'frontend/build/static',
+]
