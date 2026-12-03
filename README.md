@@ -1,18 +1,17 @@
-# Best Cars Dealership
+# fullstack_developer_capstone
 
-IBM Full Stack Software Developer Capstone Project
+## Repository Name
+xrwvm-fullstack_developer_capstone
 
-A full-stack car dealership application that allows users
-to browse dealerships, filter by state, register, log in,
-view customer reviews, and submit new reviews.
+## Project Name
+fullstack_developer_capstone
 
-## Technologies
+## Application
+Best Cars Dealership
 
-- Python and Django
-- React and JavaScript
-- Node.js and Express
-- MongoDB
-- Docker and Kubernetes
-- Sentiment Analysis
-- GitHub Actions CI/CD
-- IBM Cloud
+IBM Full Stack Software Developer Capstone Project.
+
+A full-stack application built with Django, React, Node.js,
+Express and MongoDB, featuring user authentication,
+dealership listings, customer reviews, sentiment analysis,
+CI/CD and cloud deployment.
